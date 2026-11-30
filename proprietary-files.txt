@@ -1,0 +1,22 @@
+# Unpinned blobs from alioth_global-user 13 RKQ1.211001.001 V816.0.5.0.TKHMIXM release-keys
+
+# Camera apps
+product/priv-app/MiuiCamera/MiuiCamera.apk
+product/priv-app/ExtraPhotoGlobal/ExtraPhotoGlobal.apk
+
+# Camera native libraries
+system/lib64/libcamera_algoup_jni.xiaomi.so
+system/lib64/libcamera_mianode_jni.xiaomi.so
+system/lib64/libmicampostproc_client.so
+system/lib64/vendor.xiaomi.hardware.campostproc@1.0.so
+
+# Camera shared library
+system_ext/framework/gson.jar:system/framework/gson.jar;MAKE_COPY_RULE_ONLY
+
+# Camera resources
+vendor/camera/fonts/FZMiaoWuJW.ttf
+vendor/camera/fonts/MFYueYuan-Regular.ttf
+vendor/camera/fonts/MI+LanTing_GB+Outside+YS_V2.3_20160322.ttf
+vendor/camera/fonts/MIUI_Time.ttf
+vendor/camera/mimoji/data.zip
+vendor/camera/mimoji/model2.zip
