@@ -25,3 +25,58 @@ android_app_import {
     privileged: true,
     product_specific: true,
 }
+
+// The native camera libraries also have to be imported as prebuilt modules:
+// Android 14 refuses ELF files in PRODUCT_COPY_FILES ("found ELF prebuilt in
+// PRODUCT_COPY_FILES, use cc_prebuilt_binary / cc_prebuilt_library_shared
+// instead").
+//
+// They stay in /system/lib64, like in the upstream port: the camera app loads
+// them from there, see device/xiaomi/alioth-miuicamera/configs/public.libraries-xiaomi.txt.
+//
+// check_elf_files is disabled because the blobs mix platform and vendor
+// libraries (libhidlbase, libfmq) and therefore cannot be installed as vendor
+// modules.
+cc_prebuilt_library_shared {
+    name: "libcamera_algoup_jni.xiaomi",
+    srcs: ["proprietary/system/lib64/libcamera_algoup_jni.xiaomi.so"],
+    strip: {
+        none: true,
+    },
+    compile_multilib: "64",
+    prefer: true,
+    check_elf_files: false,
+}
+
+cc_prebuilt_library_shared {
+    name: "libcamera_mianode_jni.xiaomi",
+    srcs: ["proprietary/system/lib64/libcamera_mianode_jni.xiaomi.so"],
+    strip: {
+        none: true,
+    },
+    compile_multilib: "64",
+    prefer: true,
+    check_elf_files: false,
+}
+
+cc_prebuilt_library_shared {
+    name: "libmicampostproc_client",
+    srcs: ["proprietary/system/lib64/libmicampostproc_client.so"],
+    strip: {
+        none: true,
+    },
+    compile_multilib: "64",
+    prefer: true,
+    check_elf_files: false,
+}
+
+cc_prebuilt_library_shared {
+    name: "vendor.xiaomi.hardware.campostproc@1.0",
+    srcs: ["proprietary/system/lib64/vendor.xiaomi.hardware.campostproc@1.0.so"],
+    strip: {
+        none: true,
+    },
+    compile_multilib: "64",
+    prefer: true,
+    check_elf_files: false,
+}
