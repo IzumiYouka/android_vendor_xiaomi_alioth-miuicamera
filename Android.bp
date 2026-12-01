@@ -1,0 +1,27 @@
+// Copyright (C) 2026 The LineageOS Project
+//
+// SPDX-License-Identifier: Apache-2.0
+
+soong_namespace {
+}
+
+// The camera apps are stock MIUI APKs. Android 14 refuses prebuilt APKs in
+// PRODUCT_COPY_FILES ("use BUILD_PREBUILT instead"), so they are imported as
+// prebuilt modules and re-signed with the platform key: the privileged
+// permissions listed in privapp-permissions-miuicamera.xml are signature
+// protected and would not be granted to an OEM-signed priv-app.
+android_app_import {
+    name: "MiuiCamera",
+    apk: "proprietary/product/priv-app/MiuiCamera/MiuiCamera.apk",
+    certificate: "platform",
+    privileged: true,
+    product_specific: true,
+}
+
+android_app_import {
+    name: "ExtraPhotoGlobal",
+    apk: "proprietary/product/priv-app/ExtraPhotoGlobal/ExtraPhotoGlobal.apk",
+    certificate: "platform",
+    privileged: true,
+    product_specific: true,
+}

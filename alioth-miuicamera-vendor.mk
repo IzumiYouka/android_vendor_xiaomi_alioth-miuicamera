@@ -4,9 +4,11 @@
 #
 
 # Camera apps
-PRODUCT_COPY_FILES += \
-    vendor/xiaomi/alioth-miuicamera/proprietary/product/priv-app/MiuiCamera/MiuiCamera.apk:$(TARGET_COPY_OUT_PRODUCT)/priv-app/MiuiCamera/MiuiCamera.apk \
-    vendor/xiaomi/alioth-miuicamera/proprietary/product/priv-app/ExtraPhotoGlobal/ExtraPhotoGlobal.apk:$(TARGET_COPY_OUT_PRODUCT)/priv-app/ExtraPhotoGlobal/ExtraPhotoGlobal.apk
+# Android 14 does not allow prebuilt APKs in PRODUCT_COPY_FILES, they are
+# imported as prebuilt modules instead (see Android.bp).
+PRODUCT_PACKAGES += \
+    MiuiCamera \
+    ExtraPhotoGlobal
 
 # Camera native libraries
 PRODUCT_COPY_FILES += \
@@ -27,3 +29,7 @@ PRODUCT_COPY_FILES += \
     vendor/xiaomi/alioth-miuicamera/proprietary/vendor/camera/fonts/MIUI_Time.ttf:$(TARGET_COPY_OUT_VENDOR)/camera/fonts/MIUI_Time.ttf \
     vendor/xiaomi/alioth-miuicamera/proprietary/vendor/camera/mimoji/data.zip:$(TARGET_COPY_OUT_VENDOR)/camera/mimoji/data.zip \
     vendor/xiaomi/alioth-miuicamera/proprietary/vendor/camera/mimoji/model2.zip:$(TARGET_COPY_OUT_VENDOR)/camera/mimoji/model2.zip
+
+# Soong namespaces
+PRODUCT_SOONG_NAMESPACES += \
+    vendor/xiaomi/alioth-miuicamera
