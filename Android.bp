@@ -10,12 +10,26 @@ soong_namespace {
 // prebuilt modules and re-signed with the platform key: the privileged
 // permissions listed in privapp-permissions-miuicamera.xml are signature
 // protected and would not be granted to an OEM-signed priv-app.
+//
+// The stock manifests cannot be changed without re-signing the APKs, so the
+// <uses-library> tags they carry have to be accepted as they are.
+//
+// uses_libs/optional_uses_libs can only describe java libraries: the 14 native
+// libraries MiuiCamera declares as optional <uses-library> entries are not
+// modules, and libcamera_algoup_jni.xiaomi.so is a module of this tree but
+// not a java library ("module ... must be a java library"). The same applies to
+// gson.jar, which is a dex jar and cannot be imported as a java library.
+//
+// The check is therefore disabled for both apps; gson.jar is registered as a
+// built-in shared library in device/xiaomi/alioth-miuicamera/configs/gson.xml
+// so that ExtraPhotoGlobal can still resolve it at runtime.
 android_app_import {
     name: "MiuiCamera",
     apk: "proprietary/product/priv-app/MiuiCamera/MiuiCamera.apk",
     certificate: "platform",
     privileged: true,
     product_specific: true,
+    enforce_uses_libs: false,
 }
 
 android_app_import {
@@ -24,6 +38,7 @@ android_app_import {
     certificate: "platform",
     privileged: true,
     product_specific: true,
+    enforce_uses_libs: false,
 }
 
 // The native camera libraries also have to be imported as prebuilt modules:
